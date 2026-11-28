@@ -2,6 +2,11 @@
 
 Client mod for **Minecraft (Fabric)**, available for **two Minecraft versions**. Pick the one that matches the server/version you play on.
 
+## Video guides
+
+New to Solomon? Watch the short video guides in your browser: **[https://davvio.github.io/solomon-dist/](https://davvio.github.io/solomon-dist/)**
+(players, builders, quartermasters, admins).
+
 | Minecraft | Release | Java |
 |---|---|---|
 | **1.20.1** | [**`testing`**](https://github.com/Davvio/solomon-dist/releases/tag/testing) | 17 (launcher-provided) |
