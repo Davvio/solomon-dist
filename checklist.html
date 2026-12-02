@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon test checklist</title>
+<meta name="description" content="What to try in Solomon tonight, in order. Your answers stay in this browser; export them as a file at the end.">
+<style>
+  :root { --bg:#1C2228; --panel:#161B20; --line:#2C353D; --ink:#E8ECEF; --mute:#9AA5AE; --teal:#3FA796; --gold:#F2C230; --red:#E0645A; --skip:#6F7B85; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color:var(--teal); }
+  code { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:14px; overflow-wrap:anywhere; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 16px; }
+  header { padding:40px 0 8px; }
+  .kicker { color:var(--teal); font-weight:700; letter-spacing:.12em; font-size:13px; }
+  .kicker a { text-decoration:none; }
+  h1 { margin:6px 0 8px; font-size:clamp(28px, 5vw, 42px); line-height:1.1; }
+  header p { margin:0 0 8px; color:var(--mute); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:18px; }
+  .card h2 { margin:0 0 10px; font-size:18px; }
+  .card ol, .card ul { margin:0; padding-left:20px; color:var(--mute); }
+  .card li { margin:4px 0; }
+  .fields { display:flex; flex-wrap:wrap; gap:12px; }
+  .fields label { flex:1 1 200px; display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--mute); }
+  input[type=text], textarea, select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; width:100%; }
+  input[type=text]:focus, textarea:focus, select:focus { outline:2px solid var(--teal); outline-offset:1px; }
+  textarea { resize:vertical; min-height:70px; }
+  .roles { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; color:var(--mute); margin-top:12px; }
+  .roles label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-top:18px; }
+  .bar .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+  .prog { flex:1 1 220px; }
+  .prog .track { height:8px; background:var(--panel); border-radius:99px; overflow:hidden; border:1px solid var(--line); }
+  .prog .fill { height:100%; width:0; background:var(--teal); transition:width .2s; }
+  .prog .txt { font-size:13px; color:var(--mute); margin-top:4px; }
+  button { font:inherit; font-size:14px; font-weight:600; border-radius:8px; padding:7px 12px; cursor:pointer; border:1px solid var(--teal); background:transparent; color:var(--teal); }
+  button.main { background:var(--teal); color:var(--bg); }
+  button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .filter { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--mute); }
+  section.sec { margin-top:22px; border:1px solid var(--line); border-radius:12px; background:var(--panel); scroll-margin-top:80px; }
+  .sechead { display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:0; color:var(--ink); padding:14px 16px; border-radius:12px; font-size:19px; font-weight:700; }
+  .sechead .num { color:var(--teal); min-width:1.6em; }
+  .sechead .count { margin-left:auto; font-size:13px; font-weight:600; color:var(--mute); white-space:nowrap; }
+  .sechead .count.full { color:var(--teal); }
+  .sechead .chev { color:var(--mute); transition:transform .15s; }
+  section.closed .chev { transform:rotate(-90deg); }
+  section.closed .body { display:none; }
+  .body { padding:0 16px 16px; }
+  .secnote { margin:0 0 10px; color:var(--gold); font-size:14px; }
+  .item { border-top:1px solid var(--line); padding:12px 0; display:grid; grid-template-columns:1fr auto; gap:6px 12px; }
+  .item.hidden { display:none; }
+  .what { font-weight:600; }
+  .ex { color:var(--mute); font-size:14px; margin-top:2px; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:4px; padding:1px 6px; background:var(--bg); color:var(--mute); border:1px solid var(--line); }
+  .tag.new { color:var(--gold); border-color:var(--gold); }
+  .tag.two { color:var(--teal); border-color:var(--teal); }
+  .res { display:flex; gap:4px; align-self:start; }
+  .res button { padding:5px 9px; font-size:13px; border-color:var(--line); color:var(--mute); }
+  .res button[aria-pressed=true].ok { background:var(--teal); border-color:var(--teal); color:var(--bg); }
+  .res button[aria-pressed=true].bad { background:var(--red); border-color:var(--red); color:var(--bg); }
+  .res button[aria-pressed=true].skip { background:var(--skip); border-color:var(--skip); color:var(--bg); }
+  .item.r-ok .what { color:var(--teal); }
+  .item.r-bad .what { color:var(--red); }
+  .item.r-skip .what { color:var(--mute); }
+  .inote { grid-column:1 / -1; display:none; }
+  .item.r-bad .inote, .item.has-note .inote { display:block; }
+  .inote textarea { min-height:50px; border-color:var(--red); }
+  .addnote { background:none; border:0; padding:0; font-size:13px; font-weight:400; color:var(--mute); text-decoration:underline; cursor:pointer; margin-top:6px; }
+  .item.r-bad .addnote, .item.has-note .addnote { display:none; }
+  .seccomment { margin-top:14px; }
+  .seccomment label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .finish { margin:28px 0 48px; }
+  .finish .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .status { font-size:14px; color:var(--teal); min-height:1.5em; margin-top:8px; }
+  @media (max-width:600px) {
+    .item { grid-template-columns:1fr; }
+    .res { justify-self:start; }
+    .sechead { font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="kicker"><a href="./">SOLOMON</a> · TEST CHECKLIST · 2 DECEMBER</div>
+  <h1>What to try tonight</h1>
+  <p>Go through the sections in order. Mark each item <b>OK</b>, <b>Problem</b> or <b>Skip</b>, and write what you noticed in each section's comment box.</p>
+  <p>Everything is saved in this browser as you go, even if you close the page. At the end press <b>Download my results</b> and send the file to Davvi02.</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>About you</h2>
+    <div class="fields">
+      <label>Minecraft name<input type="text" id="f-mc" autocomplete="off"></label>
+      <label>Nation<input type="text" id="f-nation" autocomplete="off"></label>
+      <label>Computer (Windows / Mac / Linux, RAM, graphics card)<input type="text" id="f-system" autocomplete="off"></label>
+    </div>
+    <div class="roles" id="roles">
+      <span>Your roles:</span>
+      <label><input type="checkbox" value="officer"> Officer or admin</label>
+      <label><input type="checkbox" value="qm"> Quartermaster</label>
+      <label><input type="checkbox" value="leader"> Group or guild leader</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Before you start</h2>
+    <ul>
+      <li>Videos and download links: <a href="./">davvio.github.io/solomon-dist</a> (watch "Install and sign in" first).</li>
+      <li>Server: <code>reminded-sb.tun.ply.gg</code>, typed exactly like this. Mod version <b>2026.2.2</b>.</li>
+      <li>Items tagged <span class="tag two">2 players</span> need another tester; <span class="tag new">new</span> marks what came in December.</li>
+      <li>Items for officers, quartermasters and leaders show only if you tick that role above.</li>
+      <li>When something goes wrong, mark <b>Problem</b> and say what you did, what you saw and the time. A screenshot (F2) helps: mention its file name.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Already known, no need to report</h2>
+    <ul id="known"></ul>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="txt" id="progtxt"></div></div>
+    <label class="filter"><input type="checkbox" id="hideDone"> Hide answered</label>
+    <button class="main" id="dl1">Download my results</button>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<div class="wrap finish">
+  <div class="card">
+    <h2>Anything else?</h2>
+    <textarea id="f-final" placeholder="What you liked, what confused you, ideas"></textarea>
+    <div class="btns">
+      <button class="main" id="dl2">Download my results</button>
+      <button id="copy">Copy the results</button>
+      <button id="reset">Start over</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <p class="ex">The file is plain JSON with your answers and comments. Send it to Davvi02 (Discord or game chat). Your answers stay only in this browser until you send them.</p>
+  </div>
+</div>
+
+<script>
+// Solomon tester checklist, evening of 2026-12-02. Mod 2026.2.2, server reminded-sb.tun.ply.gg.
+// Each item: [id, what to do, what should happen, who ("everyone" | "officer" | "qm" | "leader"), extra tags]
+// Extra tags: "2" = needs a second tester, "new" = new in December.
+const SECTIONS = [
+{ id:"install", title:"Install the mod", note:"Do this before the session starts. The links are on the video page.", items:[
+ ["install-1","Install Fabric Loader for Minecraft 1.21.11 (0.19.3 or newer)","The launcher shows a <b>fabric-loader-1.21.11</b> profile.","everyone"],
+ ["install-2","Put Fabric API and <code>Solomon.jar</code> in the <code>mods</code> folder (or use the drop-in zip, or import the <code>.mrpack</code>)","Only one Solomon jar, no separate MaLiLib.","everyone"],
+ ["install-3","Remove any older Solomon or Luminescent jar","Old builds no longer connect and two copies crash the game.","everyone"],
+ ["install-4","Check the jar (optional): <code>certutil -hashfile Solomon.jar SHA256</code>","It starts with <code>62413e7c</code>.","everyone"],
+ ["install-5","Start the <b>fabric-loader-1.21.11</b> profile","The game reaches the main menu. Top left: \"Solomon page: downloading …\", then checking and unpacking (about 150 MB, only the first time).","everyone"],
+ ["install-6","Press K while the download is running","A screen shows the progress; Esc closes it and you can keep playing.","everyone"],
+]},
+{ id:"signin", title:"Sign in with Discord", note:"Server address: reminded-sb.tun.ply.gg (type it exactly like this, no port).", items:[
+ ["signin-1","Join the server <code>reminded-sb.tun.ply.gg</code>","Solomon asks you to connect Discord and opens a page in your browser.","everyone","new"],
+ ["signin-2","In the browser: log in to Discord if asked, press <b>Authorize</b>","If your browser is already logged in to Discord it may skip this page: that is expected.","everyone","new"],
+ ["signin-3","On the Solomon page check both names and press <b>Confirm</b>","It shows your Discord name and your Minecraft name; after Confirm, go back to the game.","everyone","new"],
+ ["signin-4","Back in the game","Chat says you are signed in, then \"Connected to Solomon\". Write down how many seconds it took from joining.","everyone","new"],
+ ["signin-5","Press K","The Solomon page opens within a few seconds. Write down the time in the comment.","everyone"],
+ ["signin-6","Leave the server and join again","No Discord step this time; K works at once.","everyone"],
+ ["signin-7","Restart the game completely and join again","No new download of the 150 MB; signed in by itself.","everyone"],
+]},
+{ id:"nation", title:"Join a nation", note:"If you are already in a nation, try what you can and skip the rest.", items:[
+ ["nation-1","Press K without a nation","\"Pick the nation you play for\" with the list of nations.","everyone"],
+ ["nation-2","Ask to join a nation \"By request\"","\"You asked to join …\" and a \"While you wait\" block.","everyone","2"],
+ ["nation-3","An officer lets you in: Groups → \"People waiting\" → \"Let in\"","Your page switches by itself to the hub, no restart.","officer","2"],
+ ["nation-4","Join with a code made by an officer (Nation settings → \"Make a code\" → \"Copy\")","Type it in \"A join code from an officer\": you are in at once.","everyone","2"],
+ ["nation-5","Type a wrong code, for example <code>ABC-123456</code>","\"That code is not valid or no longer works.\"","everyone"],
+ ["nation-6","Right after joining, look at the chat","If your nation shared its settings: \"Your nation's settings were applied …\".","everyone","new"],
+]},
+{ id:"hub", title:"The hub, keys and chat", items:[
+ ["hub-1","Press K: look at the ring of sections","Up to eight tiles (Today, Tasks, Build, Storage, Groups, Merit if on, Places, Nation) with counters.","everyone"],
+ ["hub-2","Click a tile, then a detail on the outer arc","The arc opens with up to 6 details; a detail opens the right page.","everyone"],
+ ["hub-3","In the page press the digits 1–8, then Backspace, then Esc","Digits open sections, Backspace goes back to the hub, Esc closes.","everyone"],
+ ["hub-4","Turn and zoom the building in the centre of the hub","Mouse wheel or +/- zooms, double-click resets.","everyone"],
+ ["hub-5","Options → Controls: find the Solomon keys","\"Open Dashboard\" (K), temporary waypoint (middle mouse), previous/next chat channel ([ and ]).","everyone"],
+ ["hub-6","Type <code>#?</code> in chat","The channel help appears.","everyone"],
+ ["hub-7","Type <code>#hello</code> in chat","It goes to the active channel and comes back tagged, e.g. \"[#Nation]\".","everyone","2"],
+ ["hub-8","Type <code>#me buy 64 torches</code>","A private to-do appears in Tasks → My work.","everyone"],
+ ["hub-9","Middle mouse while looking at a block","A beam for 5 seconds; nation mates see it with your name.","everyone","2"],
+]},
+{ id:"today", title:"Today and Tasks", items:[
+ ["today-1","Open Today (key 1)","\"&lt;Nation&gt;, today\" with up to 5 rows of things to do now.","everyone"],
+ ["today-2","Nearest storage row → \"Point me there\"","A beam towards the storage appears.","everyone"],
+ ["today-3","Tasks → My work → \"Add a to-do\" → Add","It appears in the Now lane.","everyone"],
+ ["today-4","Open the to-do: Start, Stuck (write a reason), \"Going again\", Done","The state changes each time; Done moves it to \"Done today\".","everyone"],
+ ["today-5","Switch on \"Keep on screen\" on a work item","A box with that work appears top right while playing; with the inventory open you can move and resize it.","everyone"],
+ ["today-6","Give work to a group: \"Do\", \"Bring items\" and \"Hands needed\"","Members see it in My work; with \"Hands needed\" others press \"Take a seat\" and the counter goes up.","leader","2"],
+ ["today-7","Give \"Important\" work","The receiver sees it on top and gets a chat line with [open].","leader","2"],
+ ["today-8","Write a comment on a work item","The other player sees it.","everyone","2"],
+ ["today-9","Send an announcement (Give work → \"Send an announcement\")","Everyone gets it in chat and a box top right.","officer","2"],
+]},
+{ id:"build", title:"Building sites", items:[
+ ["build-1","Build → All sites","The list of sites; ★ marks the priority one.","everyone"],
+ ["build-2","On an open site: \"Join the builders\"","The Litematica ghost of the building appears in the world.","everyone"],
+ ["build-3","\"Start building\" and place a few blocks of the site","The \"N of M blocks placed\" bar goes up within seconds, also for the other builders.","everyone","2"],
+ ["build-4","Walk far away and come back","The percentage does not drop while you are away.","everyone"],
+ ["build-5","Materials table: click a material","It lights up in the 3D model; with stock, \"Light up these chests in the world\".","everyone"],
+ ["build-6","Site card → \"In your game\"","\"Shown\" in green. \"I can't see this site\" downloads it again.","everyone"],
+ ["build-7","\"Leave the builders\"","After confirming, the ghost disappears.","everyone"],
+ ["build-8","Schematics → \"Upload from my computer\" a .litematic","\"Uploaded …\", then its materials get counted.","officer"],
+ ["build-9","\"Start a site\": name, \"Use where I stand\", who builds it","Builders see the ghost in their world at once.","officer","2"],
+ ["build-10","\"Accept as built\" / \"Send back\" on a site to be checked","The state changes for everyone.","officer","2"],
+ ["build-11","Build → \"Who sees it\": pick a site","Each builder with their real state (Shown, Not in the game, Loading…); \"Resend\" works.","officer","2"],
+]},
+{ id:"layers", title:"Blocks of the selected layers", items:[
+ ["layers-1","Settings → \"Blocks of the selected layers\": switch it on","A list appears in a corner of the screen.","everyone","new"],
+ ["layers-2","In Litematica, show only a few layers of a site you build","The list shows the blocks still missing in those layers.","everyone","new"],
+ ["layers-3","Place some of those blocks","The counts go down by themselves.","everyone","new"],
+ ["layers-4","Switch it off from the Litematica menu (M): \"Layer blocks: ON/OFF\"","The list disappears; switching on brings it back.","everyone","new"],
+ ["layers-5","Change the corner in Settings","The list moves to the chosen corner.","everyone","new"],
+]},
+{ id:"storage", title:"Storage and chest labels", items:[
+ ["storage-1","Walk around a storage","IN / OUT / Storage labels on every visible side of chests and barrels; covered sides have none.","everyone","new"],
+ ["storage-2","Bind \"Toggle Chest Zone Labels\" and press it","The labels disappear and come back.","everyone"],
+ ["storage-3","Put 16 stone in an IN chest","Storage → \"Hand in, take out\" shows it under \"Yours, waiting to be collected\".","everyone"],
+ ["storage-4","Take something from an OUT chest","It shows in the take-out list.","everyone"],
+ ["storage-5","Open an IN chest while someone else has it open","An outline with their name; it goes away when they close it.","everyone","2"],
+ ["storage-6","Storage → Stock: filter <i>iron</i>, click an item → \"Light them up in the world\"","Chests holding it glow through walls; \"Stop\" turns it off.","everyone"],
+ ["storage-7","Quartermaster: walk within 16 blocks of a storage","Action bar: \"On duty at &lt;place&gt; (automatic)\".","qm"],
+ ["storage-8","Quartermaster: empty an IN chest while on duty","The hand-ins leave \"Waiting\"; the player gets merit if Merit is on.","qm","2"],
+ ["storage-9","Quartermaster: Problems → \"Settle all N\" on a group","After confirming, the group disappears.","qm"],
+ ["storage-10","Storage places → \"New place\" → \"Add an area\" → \"Mark corners\"","Left click first corner, right click second, Enter saves.","officer"],
+]},
+{ id:"groups", title:"Groups and channels", items:[
+ ["groups-1","Groups → Channels","Nation, groups, parties and direct messages, with unread counts.","everyone"],
+ ["groups-2","Write in the nation channel; reply, react, edit and delete your message","Others see each change, in the page and in chat.","everyone","2"],
+ ["groups-3","\"New party\" with a friend","The friend sees it under Parties; \"Close the party\" ends it.","everyone","2"],
+ ["groups-4","\"New message\" to a player (direct message)","It reaches them in the page and in chat.","everyone","2"],
+ ["groups-5","All groups → open a group's card","Members with online dots, open work, \"Write to &lt;leader&gt;\" or \"Join this group\".","everyone"],
+ ["groups-6","\"New group\" with name, kind and icon","It appears in the list.","officer"],
+]},
+{ id:"guilds", title:"Guilds (across nations)", note:"Best with a tester from another nation.", items:[
+ ["guilds-1","Groups → All groups → \"New guild\": name and a line about it","The guild appears under \"Guilds · across nations\"; you lead it.","everyone","new"],
+ ["guilds-2","Guild card → invite a player of another nation by name","They see the invitation and press Accept.","everyone","2 new"],
+ ["guilds-3","Make a guild code and give it to someone","Whoever types it joins at once.","everyone","2 new"],
+ ["guilds-4","Write in the guild chat","Members of both nations see it, whatever nation is active.","everyone","2 new"],
+ ["guilds-5","Give work to the guild","It shows in every member's My work.","leader","2 new"],
+ ["guilds-6","Places → \"Mark where I stand\" → \"A guild\"","Only guild members see the beam, from any nation.","leader","2 new"],
+ ["guilds-7","\"Hand over the guild\" to another member","They lead it; you stay as a deputy.","leader","2 new"],
+ ["guilds-8","Leave the guild (last one: \"Leave and close the guild\")","It disappears from your list.","everyone","new"],
+]},
+{ id:"nations", title:"Several nations", note:"Only if you agreed to join a second nation.", items:[
+ ["nations-1","Nation → \"Your nations\" → \"Join another nation\"","Same choices as the first time: by request or with a code.","everyone","new"],
+ ["nations-2","Press \"Switch\" on the other nation","\"Switching to …\", then the page, chests, sites and waypoints follow the other nation.","everyone","new"],
+ ["nations-3","Ask a player of your first nation to look at the online list","You count as online in every nation you are in.","everyone","2 new"],
+ ["nations-4","Switch back","Your guilds stay with you.","everyone","new"],
+ ["nations-5","Leave the second nation from its own Settings","\"You left …\" and you are back in the other nation.","everyone","new"],
+]},
+{ id:"places", title:"Places, map and waypoints", note:"The map records only on reminded-sb.tun.ply.gg typed without a port.", items:[
+ ["places-1","Places → List","Places, sites and marks with their distance; \"Point me there\" turns on a beam.","everyone"],
+ ["places-2","\"Mark where I stand\": name, colour, who sees it","Others see its beam.","officer","2"],
+ ["places-3","Walk far from a waypoint","The beam stays visible at any distance.","everyone","new"],
+ ["places-4","Aim near a beam","Its label grows near the crosshair.","everyone","new"],
+ ["places-5","Places → Map","The explored area; drag, wheel to zoom, \"Centre on me\".","everyone"],
+ ["places-6","Explore new land and reopen the map","What you saw also shows on your nation mates' map.","everyone","2"],
+ ["places-7","Corner minimap","Visible while playing; with the inventory open it moves, resizes and collapses.","everyone"],
+]},
+{ id:"names", title:"Names above players", items:[
+ ["names-1","Look at another player","Next to the name: nation badge (with a green or red dot), role icon and group icon.","everyone","2 new"],
+ ["names-2","Aim at a player (up to 64 blocks)","Their nation's name shows above the name.","everyone","2 new"],
+ ["names-3","On a group's card press \"Show this one instead\"","That group's icon shows on your name for everyone.","everyone","2 new"],
+ ["names-4","Look of the nation → \"Icon on names\"","The badge changes for the whole nation.","officer","2 new"],
+ ["names-5","Role or group Icon → pick one from an icon set","The icon changes on names and in the page.","officer","new"],
+]},
+{ id:"settings", title:"Nation settings and Settings", items:[
+ ["settings-1","Settings → \"From your nation\"","The settings your officers shared; you can change anything afterwards.","everyone","new"],
+ ["settings-2","Officer: share your settings with the nation (\"Give everyone my settings\")","A newcomer gets them at join with a chat line.","officer","2 new"],
+ ["settings-3","Nation → Icon sets: make a set and add a picture","The set can be used for roles and groups.","officer","new"],
+ ["settings-4","Nation settings: join mode Open / By request / By code / Closed","Each asks for confirmation.","officer"],
+ ["settings-5","Give a member a role","They see the new sections within seconds, no restart.","officer","2"],
+ ["settings-6","Merit (if the nation uses it): give a friend 5 points with a reason","They see their score go up.","officer","2"],
+ ["settings-7","Settings → \"Interface size\" Smaller / Larger","The page gets smaller or larger.","everyone"],
+ ["settings-8","Help → \"Ask for help\" with a test message","\"Sent to support.\" and it shows in \"Your requests\".","everyone"],
+]},
+{ id:"stability", title:"Stability", items:[
+ ["stability-1","Play 30 minutes, opening and closing the page often","No crash, no clear slowdown. Write your FPS before and after.","everyone"],
+ ["stability-2","Play near many other players","Write down any lag (game or page) and when it happened.","everyone"],
+ ["stability-3","Cut your internet for 1 minute, then restore it","\"No connection to Solomon\" appears, then it reconnects by itself.","everyone"],
+ ["stability-4","If the game crashed","Send <code>logs/latest.log</code> and any <code>hs_err_pid*.log</code> or crash report with your result.","everyone"],
+]},
+];
+
+const KNOWN = [
+ "If your browser is already logged in to Discord, the Authorize page may not appear: Solomon links you at once.",
+ "After someone accepts a guild invitation, the Invite panel still says \"waiting\" until you reopen it.",
+ "The website solomonqm.it still shows the old version.",
+ "The middle mouse button also does Minecraft's pick-block.",
+];
+
+const KEY = "solomon-checklist-2026-12-02";
+const VERSION = 1;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+state.items = state.items || {}; state.comments = state.comments || {}; state.closed = state.closed || {};
+state.tester = state.tester || {}; state.roles = state.roles || [];
+let saveWarned = false;
+function save() {
+  state.saved_at = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { if (!saveWarned) { saveWarned = true; say("This browser does not keep the answers: download the results before closing the page."); } }
+}
+function it(id) { return state.items[id] || (state.items[id] = { result: "", note: "" }); }
+function say(t) { document.getElementById("status").textContent = t; }
+function tagsOf(extra) { return (extra || "").split(" ").filter(Boolean); }
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+document.getElementById("known").innerHTML = KNOWN.map(k => `<li>${esc(k)}</li>`).join("");
+
+const fields = { "f-mc":"mc_name", "f-nation":"nation", "f-system":"system" };
+for (const [id, k] of Object.entries(fields)) {
+  const el = document.getElementById(id); el.value = state.tester[k] || "";
+  el.addEventListener("input", () => { state.tester[k] = el.value; save(); });
+}
+const fin = document.getElementById("f-final"); fin.value = state.final || "";
+fin.addEventListener("input", () => { state.final = fin.value; save(); });
+for (const cb of document.querySelectorAll("#roles input")) {
+  cb.checked = state.roles.includes(cb.value);
+  cb.addEventListener("change", () => {
+    state.roles = [...document.querySelectorAll("#roles input:checked")].map(x => x.value); save(); paint();
+  });
+}
+const hide = document.getElementById("hideDone");
+hide.checked = !!state.hideDone;
+hide.addEventListener("change", () => { state.hideDone = hide.checked; save(); paint(); });
+
+const list = document.getElementById("list");
+function render() {
+  list.innerHTML = "";
+  SECTIONS.forEach((sec, n) => {
+    const el = document.createElement("section");
+    el.className = "sec"; el.id = sec.id; el.dataset.sec = sec.id;
+    if (state.closed[sec.id]) el.classList.add("closed");
+    el.innerHTML = `<button class="sechead" aria-expanded="${!state.closed[sec.id]}"><span class="num">${n + 1}</span><span>${esc(sec.title)}</span><span class="count"></span><span class="chev" aria-hidden="true">▾</span></button><div class="body"></div>`;
+    const head = el.querySelector(".sechead"), body = el.querySelector(".body");
+    head.addEventListener("click", () => {
+      const c = el.classList.toggle("closed"); state.closed[sec.id] = c; head.setAttribute("aria-expanded", String(!c)); save();
+    });
+    if (sec.note) body.insertAdjacentHTML("beforeend", `<p class="secnote">${esc(sec.note)}</p>`);
+    for (const [id, what, ex, role, extra] of sec.items) {
+      const s = it(id), tags = tagsOf(extra);
+      const row = document.createElement("div");
+      row.className = "item"; row.dataset.id = id; row.dataset.role = role;
+      const roleTag = role === "everyone" ? "" : `<span class="tag">${{ officer:"officer", qm:"quartermaster", leader:"leader" }[role]}</span>`;
+      row.innerHTML = `<div><div class="what">${what}</div><div class="ex">${ex}</div>
+        <div class="tags">${roleTag}${tags.includes("2") ? '<span class="tag two">2 players</span>' : ""}${tags.includes("new") ? '<span class="tag new">new</span>' : ""}</div>
+        <button class="addnote">Add a note</button></div>
+        <div class="res" role="group" aria-label="Result">
+          <button class="ok" data-r="ok" aria-pressed="false">OK</button>
+          <button class="bad" data-r="bad" aria-pressed="false">Problem</button>
+          <button class="skip" data-r="skip" aria-pressed="false">Skip</button></div>
+        <div class="inote"><textarea placeholder="What did you do, what did you see, what time?"></textarea></div>`;
+      const ta = row.querySelector("textarea"); ta.value = s.note || "";
+      ta.addEventListener("input", () => { s.note = ta.value; save(); });
+      row.querySelector(".addnote").addEventListener("click", () => { row.classList.add("has-note"); ta.focus(); });
+      for (const b of row.querySelectorAll(".res button")) b.addEventListener("click", () => {
+        s.result = s.result === b.dataset.r ? "" : b.dataset.r; save(); paint();
+        if (s.result === "bad") ta.focus();
+      });
+      body.appendChild(row);
+    }
+    body.insertAdjacentHTML("beforeend", `<div class="seccomment"><label for="c-${sec.id}">Comments on "${esc(sec.title)}"</label><textarea id="c-${sec.id}" placeholder="Anything about this section: what worked, what was slow or unclear"></textarea></div>`);
+    const c = body.querySelector(`#c-${sec.id}`); c.value = state.comments[sec.id] || "";
+    c.addEventListener("input", () => { state.comments[sec.id] = c.value; save(); });
+    list.appendChild(el);
+  });
+  paint();
+}
+function visible(role) { return role === "everyone" || state.roles.includes(role); }
+function paint() {
+  let tot = 0, done = 0, bad = 0;
+  for (const sec of SECTIONS) {
+    const el = list.querySelector(`section[data-sec="${sec.id}"]`);
+    let n = 0, d = 0;
+    for (const [id, , , role] of sec.items) {
+      const s = it(id), row = el.querySelector(`.item[data-id="${id}"]`);
+      row.classList.remove("r-ok", "r-bad", "r-skip");
+      if (s.result) row.classList.add("r-" + s.result);
+      row.classList.toggle("has-note", !!(s.note && s.note.trim()));
+      for (const b of row.querySelectorAll(".res button")) b.setAttribute("aria-pressed", String(s.result === b.dataset.r));
+      const vis = visible(role);
+      row.classList.toggle("hidden", !vis || (!!state.hideDone && !!s.result));
+      if (!vis) continue;
+      n++; if (s.result) d++; if (s.result === "bad") bad++;
+    }
+    tot += n; done += d;
+    const c = el.querySelector(".count"); c.textContent = `${d} / ${n}`; c.classList.toggle("full", n > 0 && d === n);
+  }
+  document.getElementById("fill").style.width = (tot ? done / tot * 100 : 0) + "%";
+  document.getElementById("progtxt").textContent = `${done} of ${tot} answered · ${bad} problem${bad === 1 ? "" : "s"}`;
+}
+
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
+function results() {
+  const count = { ok:0, bad:0, skip:0, unanswered:0 };
+  const sections = SECTIONS.map(sec => ({
+    id: sec.id, title: sec.title, comment: (state.comments[sec.id] || "").trim(),
+    items: sec.items.filter(([, , , role]) => visible(role)).map(([id, what, , role]) => {
+      const s = it(id), r = { ok:"ok", bad:"problem", skip:"skipped" }[s.result] || "not answered";
+      count[s.result || "unanswered"]++;
+      return { id, what: plain(what), role, result: r, note: (s.note || "").trim() };
+    }),
+  }));
+  return {
+    checklist: "solomon-test-2026-12-02", checklist_version: VERSION, mod_version: "2026.2.2",
+    server: "reminded-sb.tun.ply.gg", exported_at: new Date().toISOString(), started_saving_at: state.first_saved_at || null,
+    tester: { mc_name: (state.tester.mc_name || "").trim(), nation: (state.tester.nation || "").trim(),
+              system: (state.tester.system || "").trim(), roles: state.roles },
+    totals: { ok: count.ok, problems: count.bad, skipped: count.skip, not_answered: count.unanswered },
+    final_comment: (state.final || "").trim(), browser: navigator.userAgent, sections,
+  };
+}
+function download() {
+  const r = results(), name = (r.tester.mc_name || "tester").replace(/[^A-Za-z0-9_-]/g, "") || "tester";
+  const blob = new Blob([JSON.stringify(r, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `solomon-test-${name}-2026-12-02.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  say(`Saved ${a.download}. Send it to Davvi02.`);
+}
+document.getElementById("dl1").addEventListener("click", () => { download(); document.getElementById("status").scrollIntoView({ block:"center" }); });
+document.getElementById("dl2").addEventListener("click", download);
+document.getElementById("copy").addEventListener("click", async () => {
+  const t = JSON.stringify(results(), null, 2);
+  try { await navigator.clipboard.writeText(t); say("Copied. Paste it in a message to Davvi02."); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); say("Copied. Paste it in a message to Davvi02."); } catch (e2) { say("Copy did not work here: use Download my results."); } ta.remove(); }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Delete every answer and comment on this page? Download your results first if you need them.")) return;
+  state = { items:{}, comments:{}, closed:{}, tester:{}, roles:[] }; save();
+  for (const id of Object.keys(fields)) document.getElementById(id).value = "";
+  fin.value = ""; hide.checked = false; for (const cb of document.querySelectorAll("#roles input")) cb.checked = false;
+  render(); say("Started over.");
+});
+if (!state.first_saved_at) { state.first_saved_at = new Date().toISOString(); save(); }
+render();
+</script>
+</body>
+</html>
