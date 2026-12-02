@@ -30,6 +30,15 @@
   ol li { font-size:13px; color:var(--mute); background:var(--panel); border-radius:6px; padding:3px 10px; }
   ol li b { color:var(--teal); font-weight:600; margin-right:4px; }
   .dl { display:inline-block; margin-top:12px; font-size:14px; color:var(--teal); }
+  .files { margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .files h3 { margin:0 0 4px; font-size:18px; }
+  .files > p { margin:0 0 12px; color:var(--mute); font-size:14px; }
+  .files ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .files li { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .files li a { color:var(--bg); background:var(--teal); text-decoration:none; font-weight:600; font-size:14px; border-radius:8px; padding:6px 12px; }
+  .files li a.alt { color:var(--teal); background:transparent; border:1px solid var(--teal); }
+  .files code { overflow-wrap:anywhere; color:var(--ink); background:var(--bg); border-radius:4px; padding:1px 5px; font-size:13px; }
+  .files li span { color:var(--mute); font-size:14px; min-width:0; overflow-wrap:anywhere; }
   footer { max-width:1100px; margin:0 auto; padding:24px 16px 40px; color:var(--mute); font-size:13px; border-top:1px solid var(--line); }
   footer a { color:var(--teal); }
 </style>
@@ -55,6 +64,22 @@
     <video controls preload="metadata" playsinline poster="videos/solomon-install-guide.jpg" src="videos/solomon-install-guide.mp4"></video>
     <ol><li><b>1</b>What you need</li><li><b>2</b>Download</li><li><b>3</b>Fabric</li><li><b>4</b>Mods folder</li><li><b>5</b>First start</li><li><b>6</b>Connect Discord</li><li><b>7</b>Authorise and confirm</li><li><b>8</b>Signed in</li></ol>
     <a class="dl" href="videos/solomon-install-guide.mp4" download>Download the video</a>
+    <div class="files">
+      <h3>The files you need</h3>
+      <p>Minecraft Java 1.21.11. Install Fabric, then put Solomon and Fabric API in the <b>mods</b> folder and start the "fabric-loader-1.21.11" profile.</p>
+      <ul>
+        <li><a href="https://fabricmc.net/use/installer/">Fabric installer</a><span>Run it, choose Minecraft 1.21.11 (Fabric Loader 0.19.3 or newer).</span></li>
+        <li><a href="https://modrinth.com/mod/fabric-api/versions?g=1.21.11&amp;l=fabric">Fabric API</a><span>The 1.21.11 version, 0.141.3 or newer.</span></li>
+        <li><a href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon.jar">Solomon.jar</a><span>The Solomon mod, latest version.</span></li>
+        <li><a class="alt" href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon-1.21.11-dropin.zip">Solomon + Fabric API (.zip)</a><span>Instead of the two above: unzip it and copy the jars of its mods folder.</span></li>
+      </ul>
+      <p style="margin:12px 0 0">Mods folder: Windows <code>%appdata%\.minecraft\mods</code> · macOS <code>~/Library/Application Support/minecraft/mods</code> · Linux <code>~/.minecraft/mods</code>. Never add a second Solomon jar or a separate MaLiLib.</p>
+      <p style="margin:14px 0 8px">Using Modrinth App, Prism or another launcher?</p>
+      <ul>
+        <li><a class="alt" href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon-1.21.11.mrpack">Modpack (.mrpack)</a><span>Import it: Fabric and Fabric API come with it.</span></li>
+        <li><a class="alt" href="https://github.com/Davvio/solomon-dist/releases/latest/download/INSTALL.txt">Install steps (text)</a><a class="alt" href="https://github.com/Davvio/solomon-dist/releases/latest">All files of this release</a></li>
+      </ul>
+    </div>
   </section>
   <section id="whats-new">
     <div class="head"><h2>What's new in December</h2><span class="len">4:11</span></div>
