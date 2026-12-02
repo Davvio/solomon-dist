@@ -2,7 +2,7 @@
 
 Solomon is a client mod for **Minecraft Java Edition 1.21.11 (Fabric)** that helps a nation organise itself: building sites, storage, tasks, groups and chat, all from one in-game page (press **K**).
 
-**Video guides:** [davvio.github.io/solomon-dist](https://davvio.github.io/solomon-dist/), short videos for [players](https://davvio.github.io/solomon-dist/#players), [builders](https://davvio.github.io/solomon-dist/#builders), [quartermasters](https://davvio.github.io/solomon-dist/#quartermasters) and [admins](https://davvio.github.io/solomon-dist/#admins). Watch them in your browser.
+**Video guides:** [davvio.github.io/solomon-dist](https://davvio.github.io/solomon-dist/), short videos to watch in your browser: [install and sign in](https://davvio.github.io/solomon-dist/#install), [what's new](https://davvio.github.io/solomon-dist/#whats-new), [players](https://davvio.github.io/solomon-dist/#players), [builders](https://davvio.github.io/solomon-dist/#builders), [quartermasters](https://davvio.github.io/solomon-dist/#quartermasters) and [admins](https://davvio.github.io/solomon-dist/#admins).
 
 ## Download
 
@@ -36,7 +36,7 @@ Nothing else is needed: MaLiLib and the other libraries are inside `Solomon.jar`
 Yes. Solomon downloads its browser files once (about 130-150 MB) from this repository and checks them. You can keep playing meanwhile; press **K** to see the progress. Keep about 1 GB free on the disk while they unpack.
 
 **How do I sign in?**
-Solomon signs you in with your Minecraft account when you join. If it asks you to link Discord, it opens the page in your browser.
+The first time you join, Solomon opens a page in your browser to connect your Discord account (only once). Authorise it and press Confirm; after that it signs you in by itself with your Minecraft account.
 
 **The game crashes on start.**
 Make sure there is only one Solomon jar in your `mods` folder, no separate MaLiLib, and that Fabric API is there. Start the `fabric-loader-1.21.11` profile, not vanilla.
