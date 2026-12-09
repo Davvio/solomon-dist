@@ -109,7 +109,7 @@
     <h2>Before you start</h2>
     <ul>
       <li>Videos and download links: <a href="./">davvio.github.io/solomon-dist</a> (watch "Install and sign in" first).</li>
-      <li>Server: <code>reminded-sb.tun.ply.gg:38332</code>, typed exactly like this (with the port). Mod version <b>2026.2.8</b>.</li>
+      <li>Server: <code>reminded-sb.tun.ply.gg:38332</code>, typed exactly like this (with the port). Mod version <b>2026.2.9</b>.</li>
       <li>Items tagged <span class="tag two">2 players</span> need another tester; <span class="tag new">new</span> marks what came in December.</li>
       <li>Items for officers, quartermasters and leaders show only if you tick that role above.</li>
       <li>When something goes wrong, mark <b>Problem</b> and say what you did, what you saw and the time. A screenshot (F2) helps: mention its file name.</li>
@@ -147,7 +147,7 @@
 </div>
 
 <script>
-// Solomon tester checklist, evening of 2026-12-02. Mod 2026.2.8, server reminded-sb.tun.ply.gg:38332.
+// Solomon tester checklist, evening of 2026-12-02. Mod 2026.2.9, server reminded-sb.tun.ply.gg:38332.
 // Each item: [id, what to do, what should happen, who ("everyone" | "officer" | "qm" | "leader"), extra tags]
 // Extra tags: "2" = needs a second tester, "new" = new in December.
 const SECTIONS = [
@@ -155,7 +155,7 @@ const SECTIONS = [
  ["install-1","Install Fabric Loader for Minecraft 1.21.11 (0.19.3 or newer)","The launcher shows a <b>fabric-loader-1.21.11</b> profile.","everyone"],
  ["install-2","Put Fabric API and <code>Solomon.jar</code> in the <code>mods</code> folder (or use the drop-in zip, or import the <code>.mrpack</code>)","Only one Solomon jar, no separate MaLiLib.","everyone"],
  ["install-3","Remove any older Solomon or Luminescent jar","Old builds no longer connect and two copies crash the game.","everyone"],
- ["install-4","Check the jar (optional): <code>certutil -hashfile Solomon.jar SHA256</code>","It starts with <code>f5332489</code>.","everyone"],
+ ["install-4","Check the jar (optional): <code>certutil -hashfile Solomon.jar SHA256</code>","It starts with <code>8b372c7c</code>.","everyone"],
  ["install-5","Start the <b>fabric-loader-1.21.11</b> profile","The game reaches the main menu. Top left: \"Solomon page: downloading …\", then checking and unpacking (about 150 MB, only the first time).","everyone"],
  ["install-6","Press K while the download is running","A screen shows the progress; Esc closes it and you can keep playing.","everyone"],
 ]},
@@ -410,7 +410,7 @@ function results() {
     }),
   }));
   return {
-    checklist: "solomon-test-2026-12-02", checklist_version: VERSION, mod_version: "2026.2.8",
+    checklist: "solomon-test-2026-12-02", checklist_version: VERSION, mod_version: "2026.2.9",
     server: "reminded-sb.tun.ply.gg:38332", exported_at: new Date().toISOString(), started_saving_at: state.first_saved_at || null,
     tester: { mc_name: (state.tester.mc_name || "").trim(), nation: (state.tester.nation || "").trim(),
               system: (state.tester.system || "").trim(), roles: state.roles },
