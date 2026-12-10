@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solomon — run your Minecraft nation</title>
+<style>
+  :root{
+    --night:#12171B; --slate:#1C2228; --panel:#232B32; --line:#323C45;
+    --ink:#EEF1F3; --mute:#A3AEB7; --teal:#3FA796; --gold:#F2C230; --brick:#C8553D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.04em}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:5;background:rgba(18,23,27,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:28px;height:62px}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;text-decoration:none}
+  .mark i{width:14px;height:20px;background:var(--teal);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+  .bar nav{display:flex;gap:22px;font-size:15px;color:var(--mute);margin-left:auto}
+  .bar nav a{text-decoration:none}.bar nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:6px;padding:11px 18px;font-size:15px;border:2px solid transparent}
+  .btn.gold{background:var(--gold);color:#1a1a1a;box-shadow:0 3px 0 #9c7a12}
+  .btn.gold:hover{transform:translateY(1px);box-shadow:0 2px 0 #9c7a12}
+  .btn.line{border-color:var(--line);color:var(--ink)}
+  .btn.line:hover{border-color:var(--teal)}
+  .bar .btn{padding:8px 14px;font-size:14px}
+
+  /* hero */
+  .hero{padding:64px 0 40px;background:
+     linear-gradient(180deg,rgba(18,23,27,.2),var(--night) 92%),
+     url(img/hero.jpg) center/cover no-repeat}
+  .hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;margin:0;max-width:880px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{font-size:20px;max-width:640px;color:#d5dbe0;margin:18px 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta small{color:var(--mute);font-size:14px}
+  .trailer video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:transparent}
+  .trailer{margin-top:44px;position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--line);aspect-ratio:16/9;background:#000 url(img/hub.jpg) center/cover}
+  .trailer .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.1))}
+  .trailer .play b{display:none;width:88px;height:88px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .trailer .play b:after{content:"";border-left:28px solid #1a1a1a;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:7px}
+  .trailer .play span{font-weight:700;font-size:15px;letter-spacing:.06em}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:22px;color:var(--mute);font-size:15px}
+  .facts b{color:var(--ink)}
+
+  /* sections */
+  section{padding:88px 0}
+  .eyebrow{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.01em}
+  .intro{color:var(--mute);max-width:660px;margin:0 0 44px;font-size:18px}
+
+  .row{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;margin-bottom:72px}
+  .row.flip{grid-template-columns:1fr 1.25fr}
+  .row.flip .shot{order:2}
+  .shot{border-radius:8px;overflow:hidden;border:2px solid var(--line);position:relative}
+  .shot img{display:block;width:100%}
+  .shot .loop{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:4px;color:#cfd6db}
+  .row h3{font-size:28px;margin:0 0 10px;line-height:1.15}
+  .row p{color:#c4ccd2;margin:0 0 12px}
+  .row ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+  .row li{padding:6px 0;border-top:1px solid var(--line)}
+  .row li:before{content:"▪ ";color:var(--teal)}
+
+  /* make it yours */
+  .yours{background:var(--slate);border-top:4px solid var(--gold)}
+  .yours .eyebrow{color:var(--gold)}
+  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+  .tile img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+  .tile div{padding:14px 16px 16px}
+  .tile h4{margin:0 0 4px;font-size:18px}
+  .tile p{margin:0;color:var(--mute);font-size:14.5px}
+  .t-big{grid-column:span 3}
+  .t-mid{grid-column:span 2}
+  .t-third{grid-column:span 2}
+  .t-wide{grid-column:span 6}
+  .swatches{display:flex;gap:6px;margin-top:10px}
+  .swatches i{width:22px;height:22px;border-radius:4px;display:block;border:1px solid rgba(255,255,255,.15)}
+
+  .rules{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:26px 28px}
+  .rules h3{font-size:26px;margin:6px 0 8px}
+  .rules p{margin:0;color:#c4ccd2}
+  .switches{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .switches li{display:flex;justify-content:space-between;align-items:center;background:var(--slate);border:1px solid var(--line);border-radius:6px;padding:9px 14px;font-size:15px}
+  .switches b{width:40px;height:22px;border-radius:11px;background:#4a5560;position:relative}
+  .switches b:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#dfe4e8}
+  .switches b.on{background:var(--teal)}.switches b.on:after{left:21px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .yours .row.uni{margin:56px 0 0}
+  .small{background:var(--night)}
+  .tile.txt div{padding:18px 18px 20px}
+  .tile.txt h4{color:var(--gold)}
+  .tag{display:inline-block;margin-top:10px;font-size:12px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  /* steps */
+  .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:34px}
+  .step{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--slate)}
+  .step .n{font-size:44px;font-weight:800;color:var(--gold);line-height:1}
+  .step h4{margin:10px 0 6px;font-size:20px}
+  .step p{margin:0;color:var(--mute);font-size:15px}
+  .leader{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;background:var(--slate);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .leader .v{aspect-ratio:16/9;border-radius:8px;background:#000 url(img/nsettings.jpg) center/cover;position:relative;border:2px solid var(--line)}
+  .leader .v:after{content:"Coming soon";position:absolute;left:12px;top:12px;background:var(--gold);color:#1a1a1a;font-weight:700;font-size:12px;padding:4px 8px;border-radius:4px}
+  .leader h3{margin:0 0 8px;font-size:24px}
+  .leader p{margin:0 0 12px;color:var(--mute)}
+  .leader ol{margin:0;padding-left:20px;color:#c4ccd2;font-size:15px}
+
+  /* download */
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:2px solid var(--line);border-radius:10px;padding:24px;background:var(--slate)}
+  .card.main{border-color:var(--teal)}
+  .card h3{margin:0 0 4px;font-size:24px}
+  .card .ver{color:var(--mute);font-size:14px;margin-bottom:14px}
+  .card ul{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:14.5px}
+  .card li{margin-bottom:6px;overflow-wrap:anywhere}.card code{font-size:13px;color:var(--ink)}
+  .card a:not(.btn){color:var(--teal)}
+
+  /* guides */
+  .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .g{text-decoration:none;background:var(--slate);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .g:hover{border-color:var(--teal)}
+  .g img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .g div{padding:12px 14px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .g b{font-size:17px}.g span{color:var(--gold);font-size:13px}
+  .g p{margin:0;padding:0 14px 14px;color:var(--mute);font-size:14px}
+
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+  .faq div{border-top:1px solid var(--line);padding:16px 0}
+  .faq b{display:block;margin-bottom:4px}
+  .faq p{margin:0;color:var(--mute);font-size:15px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:900px){
+    .bar nav{display:none}.bar .wrap{gap:12px}.bar .btn.line{margin-left:auto}
+    .row,.row.flip,.rules,.leader,.dl,.faq,.steps{grid-template-columns:1fr}
+    .row.flip .shot{order:0}.row{gap:22px;margin-bottom:48px}
+    .mosaic{grid-template-columns:1fr 1fr}.t-big,.t-mid{grid-column:span 2}.t-third,.t-wide{grid-column:span 2}
+    .guides{grid-template-columns:1fr 1fr}
+    section{padding:56px 0}.hero{padding:40px 0 28px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 16px}
+    .mosaic,.guides{grid-template-columns:1fr}.t-big,.t-mid,.t-third,.t-wide{grid-column:auto}.pair{grid-template-columns:1fr}
+    .hero p.lead{font-size:18px}.bar .btn{padding:7px 10px}
+    .card{padding:18px}.leader{padding:14px}
+    footer .wrap{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="mark" href="#"><i></i>SOLOMON</a>
+  <nav><a href="#why">What it does</a><a href="#daily">Day to day</a><a href="#yours">Make it yours</a><a href="#start">Start a nation</a><a href="#guides">Guides</a></nav>
+  <a class="btn line" href="https://discord.com/users/1580215148692639764">Discord</a>
+  <a class="btn gold" href="#download">Download</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow mono">A Minecraft mod for nations</div>
+  <h1>Run your nation.<br>Not a <em>spreadsheet.</em></h1>
+  <p class="lead">Building sites everyone can see, a storage that keeps its own books, work for every player, and your nation's colours above every head. All inside the game.</p>
+  <div class="cta">
+    <a class="btn gold" href="#download">Download for 1.21.11</a>
+    <a class="btn line" href="#download">Minecraft 26.3</a>
+    <small><!-- CLAIM: "Free" -->Free<!-- /CLAIM --> · client mod only · no server plugin</small>
+  </div>
+  <!-- Trailer: drop videos/solomon-trailer.mp4 and videos/solomon-trailer.jpg next to this page. Until they exist the box shows img/hub.jpg. -->
+  <div class="trailer"><video controls preload="metadata" playsinline poster="videos/solomon-trailer.jpg" src="videos/solomon-trailer.mp4"></video></div>
+  <div class="facts">
+    <!-- CLAIM: 141 players in the biggest nation so far --><span><b>141</b> players in the biggest nation so far</span><!-- /CLAIM -->
+    <span><b>Any server</b> — the server owner installs nothing</span>
+    <span><b>Updates itself</b> when you close the game</span>
+  </div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <div class="eyebrow">What it does</div>
+  <h2>Less chat-scrolling.<br>More building.</h2>
+  <p class="intro">Every nation runs into the same walls: who is building what, where the materials went, what to do next. Solomon puts the answers in the game, live, for everyone.</p>
+
+  <div class="row">
+    <div class="shot"><img src="img/hero.jpg" alt="Screenshot of Solomon in Minecraft"></div>
+    <div>
+      <h3>One building site. Everyone sees the same ghost.</h3>
+      <p>Upload a Litematica schematic, place it once, and every builder sees it in their world. Solomon counts the blocks as they go down.</p>
+      <ul><li>Progress per site, live</li><li>Materials: to place, in storage, still missing</li><li>A 3D model you can turn in the page</li></ul>
+    </div>
+  </div>
+
+  <div class="row flip">
+    <div class="shot"><img src="img/desk.jpg" alt="Screenshot of Solomon in Minecraft"></div>
+    <div>
+      <h3>The storage keeps its own books.</h3>
+      <p>Mark the chests as hand-in, take-out or storage. Players drop items in, the quartermaster collects them, and every block is counted. Nobody fills in a form.</p>
+      <ul><li>IN, OUT and Storage labels on the chests</li><li>Click an item, its chests glow</li><li>Problems flagged when something doesn't add up</li><li>Ask the quartermasters for items, with a short code (see below)</li></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="shot"><img src="img/work.jpg" alt="Screenshot of Solomon in Minecraft"></div>
+    <div>
+      <h3>Everyone knows what to do next.</h3>
+      <p>Give work to a player or a group, with steps they tick off. It stays pinned on screen while they play, and the group chat lives next to it.</p>
+      <ul><li>Tasks, steps and deadlines</li><li>Group and nation chat, also from Minecraft chat</li><li>Announcements and goals for the whole nation</li></ul>
+    </div>
+  </div>
+
+  <div class="row flip">
+    <div class="shot"><img src="img/map.jpg" alt="Screenshot of Solomon in Minecraft"></div>
+    <div>
+      <h3>One map for the whole nation.</h3>
+      <p>The map draws itself as members explore. Storages, sites and marks show on it, and a beam in the sky leads you there, even 2 km away.</p>
+      <ul><li>Shared map and corner minimap</li><li>Marks with beams visible from anywhere</li><li>See where your people are</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="small" id="daily"><div class="wrap">
+  <div class="eyebrow">Day to day</div>
+  <h2>Small things that add up.</h2>
+  <p class="intro">Ask for items, hear the news, find your way, and keep the game smooth, without leaving Minecraft.</p>
+  <div class="mosaic">
+    <div class="tile t-third txt"><div><h4>Ask for items</h4><p>Need something from the store? Send a request to the quartermasters and get a short code, like "B56". The quartermaster accepts all of it, accepts part of it or says no, and puts it in an OUT chest. That chest glows for you. Take your items and the request closes by itself.</p><span class="tag">Storage</span></div></div>
+    <div class="tile t-third"><img src="img/announcement.jpg" alt="An announcement banner at the top of the game screen"><div><h4>Announcements on screen</h4><p>An announcement slides in as an animated banner at the top of everyone's screen.</p></div></div>
+    <div class="tile t-third"><img src="img/minimap.jpg" alt="The round compass minimap in the corner of the screen"><div><h4>Round compass minimap</h4><p>A corner minimap. The map stays still and the view cone on your marker turns with you.</p></div></div>
+    <div class="tile t-third txt"><div><h4>Upload from your PC</h4><p>Pick a schematic file on your computer and upload it straight from the in-game page. No chat commands.</p><span class="tag">Building</span></div></div>
+    <div class="tile t-third txt"><div><h4>Performance mode</h4><p>On a slower PC, switch the overlays to a lighter, native drawing. Same information, less load.</p><span class="tag">Settings</span></div></div>
+    <div class="tile t-third txt"><div><h4>Feedback from the game</h4><p>Something wrong, or an idea? Send text, an image or a link to the Solomon team from inside the game.</p><span class="tag">Settings</span></div></div>
+    <div class="tile t-wide txt"><div><h4>Updates itself</h4><p>New versions are downloaded while you play and installed after you close the game. Updates are signed.</p><span class="tag">Always current</span></div></div>
+  </div>
+</div></section>
+
+<section class="yours" id="yours"><div class="wrap">
+  <div class="eyebrow">Make it yours</div>
+  <h2>Your flag. Your colours.<br>Your rules.</h2>
+  <p class="intro">Solomon doesn't look like Solomon — it looks like your nation. The page, the names above players' heads and the roles are yours to set, and you can change them any time.</p>
+
+  <div class="mosaic">
+    <div class="tile t-big"><img src="img/nametag.jpg" alt="Screenshot of Solomon in Minecraft"><div><h4>Your banner above every head</h4><p>Nation icon, role icon and group icon next to each name. Aim at a player and you see which nation they belong to.</p></div></div>
+    <div class="tile t-big"><img src="img/look.jpg" alt="Screenshot of Solomon in Minecraft"><div><h4>The page in your colours</h4><p>Five ready-made looks or your own colours for banner, buttons and highlights. One click saves it for the whole nation.</p>
+      <div class="swatches"><i style="background:#1C2228"></i><i style="background:#3FA796"></i><i style="background:#F2C230"></i><i style="background:#7A2E2E"></i><i style="background:#2E4A7A"></i><i style="background:#5E7A2E"></i></div></div></div>
+    <div class="tile t-mid"><img src="img/roles.jpg" alt="Screenshot of Solomon in Minecraft"><div><h4>Roles that fit your nation</h4><p>Make your own roles, switch each right on or off in plain words, give them an icon.</p></div></div>
+    <div class="tile t-mid"><img src="img/banners.jpg" alt="Screenshot of Solomon in Minecraft"><div><h4>Icon sets</h4><p>Pick from ready sets or upload your own pictures for roles and groups.</p></div></div>
+    <div class="tile t-mid"><img src="img/grouppin.jpg" alt="Screenshot of Solomon in Minecraft"><div><h4>Groups and guilds</h4><p>Crews inside the nation, guilds across nations, each with its own chat and icon.</p></div></div>
+  </div>
+  <div class="row uni">
+    <div class="shot"><img src="img/uniform-crowd.jpg" alt="Five players of one nation wearing the nation's uniform, with banner, role and group icons next to their names"></div>
+    <div>
+      <h3>A uniform for the nation. And for each group.</h3>
+      <p>Design a tabard, an emblem for the back, an arm band and a sash. It is drawn on top of each member's own skin, over or under their armour. Everyone who has Solomon sees it.</p>
+      <ul><li>The nation sets one uniform for everybody</li><li>A group can start from the nation's design and change it</li><li>Worn over or under armour</li></ul>
+    </div>
+  </div>
+  <div class="rules">
+    <div><div class="eyebrow" style="color:var(--teal)">Fits your event's rules</div>
+      <h3>Every feature has an off switch.</h3>
+      <p>Your server bans minimaps? The event has no economy? Nation owners can switch features on or off, per nation, and Solomon adapts. Players can also hide what they don't want on their own screen.</p></div>
+    <ul class="switches">
+      <li><span>Shared map and minimap</span><b class="on"></b></li>
+      <li><span>Merit and leaderboard</span><b></b></li>
+      <li><span>Player tags above names</span><b class="on"></b></li>
+      <li><span>Building-site ghosts</span><b class="on"></b></li>
+      <li><span>Storage and quartermaster</span><b class="on"></b></li>
+      <li><span>Where your people are</span><b></b></li>
+      <li><span>Item requests</span><b class="on"></b></li>
+      <li><span>Uniforms</span><b class="on"></b></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="eyebrow">Start a nation</div>
+  <h2>Your nation, ready tonight.</h2>
+  <p class="intro">You don't need us. A leader sets everything up alone, in about twenty minutes.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h4>Install and sign in</h4><p>Fabric, Solomon in the mods folder, link your Discord once. Two minutes.</p></div>
+    <div class="step"><div class="n">2</div><h4>Found it and share it</h4><p>Name, banner, how people join: open, by request or with a code you post in your Discord.</p></div>
+    <div class="step"><div class="n">3</div><h4>Set it up</h4><p>Roles, groups, your storage areas, the first building site, a welcome announcement.</p></div>
+  </div>
+  <div class="leader">
+    <!-- LEADER-SWAP: when the leader guide exists, replace the next line with
+         <a class="v" href="../videos/solomon-leader-guide.mp4" style="display:block;background-image:url(../videos/solomon-leader-guide.jpg)"></a>
+         and delete the ".leader .v:after" CSS rule. -->
+    <div class="v"></div>
+    <div>
+      <h3>The leader guide</h3>
+      <p>One video, start to finish, from download to a nation that runs. Coming soon.</p>
+      <ol><li>Download and sign in</li><li>Found the nation, invite citizens</li><li>Roles, rights and icons</li><li>Look of the nation</li><li>Storage, quartermaster</li><li>First site, work, announcements</li><li>Discord server, settings for everyone</li></ol>
+    </div>
+  </div>
+</div></section>
+
+<section id="download" style="background:var(--slate)"><div class="wrap">
+  <div class="eyebrow">Download</div>
+  <h2>Pick your Minecraft version.</h2>
+  <p class="intro">Both update themselves from now on: a new version is downloaded while you play and installed when you close the game.</p>
+  <div class="dl" id="install">
+    <div class="card main"><h3>Minecraft 1.21.11</h3><div class="ver mono">Solomon 2026.2.12 · Fabric</div>
+      <div class="cta"><a class="btn gold" href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon-1.21.11.mrpack">Modrinth / Prism pack</a><a class="btn line" href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon-1.21.11-dropin.zip">Solomon + Fabric API (.zip)</a></div>
+      <ul><li>Needs Fabric Loader 0.19.3+ and Fabric API (the pack and the .zip include them)</li><li>Install guide video: 1:22 · <a href="../videos/solomon-install-guide.mp4">watch</a></li>
+      <li>Other files: <a href="https://fabricmc.net/use/installer/">Fabric installer</a> · <a href="https://github.com/Davvio/solomon-dist/releases/latest/download/Solomon.jar">Solomon.jar only</a> · <a href="https://github.com/Davvio/solomon-dist/releases/latest/download/INSTALL.txt">install steps (text)</a> · <a href="https://github.com/Davvio/solomon-dist/releases/tag/event-2026-12">all files</a></li>
+      <li>Mods folder: Windows <code>%appdata%\.minecraft\mods</code> · macOS <code>~/Library/Application Support/minecraft/mods</code> · Linux <code>~/.minecraft/mods</code>. Never add a second Solomon jar or a separate MaLiLib.</li></ul></div>
+    <div class="card" id="mc26-3"><h3>Minecraft 26.3</h3><div class="ver mono">Solomon 2026.3.5 · Fabric</div>
+      <div class="cta"><a class="btn gold" href="https://github.com/Davvio/solomon-dist/releases/download/event-2026-12-mc26.3/Solomon-26.3.mrpack">Modrinth / Prism pack</a><a class="btn line" href="../mc26-3.html">Step-by-step page</a></div>
+      <ul><li>Joins only 26.3 servers · needs Java 25 and Fabric Loader 0.20.1+</li><li>Same Solomon, same nations</li>
+      <li>Other files: <a href="https://github.com/Davvio/solomon-dist/releases/download/event-2026-12-mc26.3/Solomon-26.3-dropin.zip">Solomon + Fabric API (.zip)</a> · <a href="https://github.com/Davvio/solomon-dist/releases/tag/event-2026-12-mc26.3">all files</a></li></ul></div>
+  </div>
+</div></section>
+
+<section id="guides"><div class="wrap">
+  <div class="eyebrow">Guides</div>
+  <h2>Short videos for every job.</h2>
+  <p class="intro">No voice, just watch. Start with yours.</p>
+  <div class="guides">
+    <a class="g" href="../videos/solomon-install-guide.mp4"><img src="../videos/solomon-install-guide.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>Install and sign in</b><span>1:22</span></div><p>For everyone, first.</p></a>
+    <a class="g" href="../videos/solomon-player-guide.mp4"><img src="../videos/solomon-player-guide.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>Players</b><span>3:00</span></div><p>Today, your work, handing in, the map.</p></a>
+    <a class="g" href="../videos/solomon-builders-guide.mp4"><img src="../videos/solomon-builders-guide.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>Builders</b><span>1:50</span></div><p>Join a site, follow the ghost.</p></a>
+    <a class="g" href="../videos/solomon-quartermasters-guide.mp4"><img src="../videos/solomon-quartermasters-guide.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>Quartermasters</b><span>2:15</span></div><p>The desk, collecting, problems.</p></a>
+    <a class="g" href="../videos/solomon-admins-guide.mp4"><img src="../videos/solomon-admins-guide.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>Officers</b><span>4:49</span></div><p>Members, roles, work, the look.</p></a>
+    <a class="g" href="../videos/solomon-whats-new.mp4"><img src="../videos/solomon-whats-new.jpg" alt="Screenshot of Solomon in Minecraft"><div><b>What's new</b><span>4:11</span></div><p>Guilds, several nations, labels.</p></a>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow">Questions</div>
+  <h2>Before you ask.</h2>
+  <div class="faq">
+    <div><b>Does the server need anything?</b><p>No. Solomon is a client mod; it works on any server. Only your players install it.</p></div>
+    <!-- CLAIM: "Free" -->
+    <div><b>Does it cost anything?</b><p>No.</p></div>
+    <!-- /CLAIM -->
+    <div><b>Why Discord?</b><p>You sign in once with Discord, so nobody can pretend to be you. <!-- CLAIM: Solomon only reads your name and roles -->Solomon only reads your name and roles.<!-- /CLAIM --></p></div>
+    <div><b>Can I be in two nations?</b><p>Yes. You see one at a time and switch in one click. Guilds work across nations.</p></div>
+    <!-- CLAIM: "Is it allowed on my server?" answer -->
+    <div><b>Is it allowed on my server?</b><p>Solomon doesn't change how the game plays: no automation, no x-ray, no advantage in a fight. Ask your server's rules if unsure.</p></div>
+    <!-- /CLAIM -->
+    <div><b>Something broke?</b><p>Send it from the game: the Feedback button in the page reaches us directly.</p></div>
+    <div><b>Questions or ideas?</b><p>Talk to us on Discord: <a href="https://discord.com/users/1580215148692639764" style="color:var(--teal)">davvio2</a>. Ask anything, or tell us what to change.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Solomon · made by Davvi02 · <a href="https://discord.com/users/1580215148692639764" style="color:var(--teal)">Discord: davvio2</a></span><span><a href="../checklist.html" style="color:var(--teal)">Test checklist</a> · Music in the videos: Riot Games "Sessions" series, courtesy of Riot Games · Source of the browser library on request</span></div></footer>
+</body>
+</html>
