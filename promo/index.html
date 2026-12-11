@@ -165,6 +165,13 @@
   .vmodal video{width:100%;display:block;border-radius:8px;background:#000;border:2px solid var(--line)}
   .vmodal .x{position:absolute;right:0;top:-40px;background:none;border:0;color:var(--ink);font-size:28px;cursor:pointer}
   .vmodal .t{position:absolute;left:0;top:-36px;color:var(--ink);font-weight:700}
+  .event{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:26px 28px}
+  .event h3{font-size:26px;margin:6px 0 8px}
+  .event>p{margin:0 0 18px;color:#c4ccd2;max-width:760px}
+  .event .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .event h5{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .event .note{margin:18px 0 0;font-size:15px;color:var(--mute)}
+  @media(max-width:900px){.event .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -286,6 +293,28 @@
       <li><span>Item requests</span><b class="on"></b></li>
       <li><span>Uniforms</span><b class="on"></b></li>
     </ul>
+  </div>
+  <div class="event" id="odyssey">
+    <div class="eyebrow" style="color:var(--gold)">Odyssey event</div>
+    <h3>Playing in Odyssey? Solomon is set up for it.</h3>
+    <p>Odyssey's rules allow no shared map and nothing that changes how players or their name tags look. Task lists, shared Litematica building and quartermaster tools are fine. A new nation starts with exactly these switches:</p>
+    <div class="cols">
+      <div><h5 style="color:var(--teal)">On</h5><ul class="switches">
+        <li><span>Tasks and work</span><b class="on"></b></li>
+        <li><span>Chat</span><b class="on"></b></li>
+        <li><span>Building sites (shared Litematica) and the layer block list</span><b class="on"></b></li>
+        <li><span>Storage and quartermaster: chest labels, glowing chests, item requests</span><b class="on"></b></li>
+        <li><span>Marks and quick ping</span><b class="on"></b></li>
+      </ul></div>
+      <div><h5 style="color:var(--brick)">Off</h5><ul class="switches">
+        <li><span>Shared map, corner minimap, where your people are</span><b></b></li>
+        <li><span>Icons next to names, nation name when aiming</span><b></b></li>
+        <li><span>Nation uniforms</span><b></b></li>
+        <li><span>Player tags above names</span><b></b></li>
+        <li><span>Merit</span><b></b></li>
+      </ul></div>
+    </div>
+    <p class="note">Nation owners: keep the switches this way for the whole event. Event admins can join any nation and check its switches in Nation settings &rsaquo; Features.</p>
   </div>
 </div></section>
 
